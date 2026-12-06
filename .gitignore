@@ -1,0 +1,25 @@
+# Data, checkpoints and generated results (not tracked)
+datasets/
+output/
+results/
+checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+env/
+.venv/
+
+# Editors / OS
+.vscode/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+# Large or generated files
+*.zip
+*.pdf
+*.png
+*.tif
+*.tiff

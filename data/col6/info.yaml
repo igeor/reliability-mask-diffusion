@@ -1,0 +1,43 @@
+data_dir: "datasets/COL6-RD/data/sections_2D"
+metadata: "datasets/COL6-RD/data/metadata/metadata_stats_qmetrics_gold.csv"
+gold_col: "is_gold"
+ref:
+  high-q:
+    0:
+      - "223M_HET_QUA_12m_COL6Abcam_Sec2_series1_section9.tiff"
+      - "527M_WT_TRI_6m_COL6Abcam_Sec8_series1_section11.tiff"
+      - "220M_HOM_QUA_12m_COL6Abcam_Sec2_series1_section16.tiff"
+      - "220M_HOM_GSN_12m_COL6Abcam_Sec8_series1_section22.tiff"
+      - "99FHOMO_DIA_COL6Abcam_Sec6_01_series1_section22.tiff"
+    1:
+      - "220M_HOM_TRI_12m_COL6Abcam_Sec8_series1_section9.tiff"
+      - "224M_HOM_TRI_12m_COL6Abcam_Sec2_series1_section3.tiff"
+      - "220M_HOM_TRI_12m_COL6Abcam_Sec2_series1_section10.tiff"
+      - "209M_HET_TRI_12m_COL6Abcam_Sec8_series1_section6.tiff"
+      - "95MWT_DIA_COL6Abcam_Sec18_01_series1_section20.tiff"
+    2:
+      - "209M_HET_TRI_12m_COL6Abcam_Sec8_series1_section9.tiff"
+      - "219M_WT_TRI_12m_COL6Abcam_Sec8_series1_section2.tiff"
+      - "222M_WT_TRI_12m_COL6Abcam_Sec2_series1_section4.tiff"
+      - "229M_HOM_SOLEUS_12m_COL6Abcam_Sec2_series1_section0.tiff"
+      - "93MHET_TA_6m_COL6_Abcam_Sec11_01_series1_section11.tiff"
+      - "100F_HOM_QUA_6m_COL6Abcam_SecIF2_series1_section7.tiff"
+      
+  low-q:
+    0:
+      - "219M_WT_TRI_12m_COL6Abcam_Sec2_series1_section12.tiff"
+      - "222M_WT_TRI_12m_COL6Abcam_Sec8_series1_section7.tiff"
+      - "219M_WT_TA_12m_COL6Abcam_Sec8_01_series1_section4.tiff"
+      - "209M_HET_TRI_12m_COL6Abcam_Sec2_series1_section7.tiff"
+    1:
+      - "221M_HET_TRI_12m_COL6Abcam_Sec2_series1_section12.tiff"
+      - "221M_HET_TA_COL6Abcam_Sec8_series1_section8.tiff"
+      - "222M_WT_TA_12m_COL6Abcam_Sec8_series1_section4.tiff"
+      - "223M_HET_GSN_12m_COL6Abcam_Sec2_series1_section1.tiff"
+    2:
+      - "221M_HET_TA_COL6Abcam_Sec2_series1_section7.tiff"
+      - "220M_HOM_QUA_12m_COL6Abcam_Sec8_series1_section13.tiff"
+      - "219M_WT_GSN_12m_COL6Abcam_Sec8_01_series1_section7.tiff"
+      - "223M_HET_GSN_12m_COL6Abcam_Sec8_series1_section2.tiff"
+      - "99F_HOM_DIA_6m_COL6Abcam_Sec13_series1_section25.tiff"
+      - "99FHOMO_DIA_COL6Abcam_Sec6_01_series1_section22.tiff"

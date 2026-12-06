@@ -1,0 +1,88 @@
+data:
+  data_dir: "datasets/BBBC021/Week10_40111_Merged_V2"  # Required: directory with source images.
+  metadata: "datasets/BBBC021/Week10_40111_Merged_V2/metadata_splits_stats_qmetrics.csv"  # Required: metadata CSV with split annotations.
+  cache_images: false
+  output_dir: "output"
+  gold_col: "split_10"  # Column indicating clean/gold versus degraded/test samples.
+
+model:
+  image_size: 256
+  num_channels: 3
+  target_channel_idx: null
+  block_out_channels: [64, 128, 256, 512]
+  layers_per_block: 2
+  attention_head_dim: 64
+  down_block_types: ["DownBlock2D", "DownBlock2D", "AttnDownBlock2D", "DownBlock2D"]
+  up_block_types: ["UpBlock2D", "AttnUpBlock2D", "UpBlock2D", "UpBlock2D"]
+
+diffusion:
+  num_train_timesteps: 1000
+  beta_schedule: "squaredcos_cap_v2"
+  prediction_type: "v_prediction"
+
+training:
+  alias: "bbbc021/sp10/rmcddpm_vpred_curriculum"
+  seed: 42
+  device: "cuda"
+  batch_size: 4
+  effective_batch_size: 4
+  total_steps: 80000
+  lambda_x0: 1.0
+
+  masking_strategy: "curriculum"
+  mask_small_area_ratio_range: [0.20, 0.35]
+  mask_large_area_ratio_range: [0.50, 0.70]
+  mask_case_probabilities:      [0.00, 0.00, 0.05, 0.10, 0.35, 0.20, 0.30] 
+  mask_easy_case_probabilities: [0.30, 0.25, 0.20, 0.15, 0.08, 0.02, 0.00]
+  #                               b     c     d     e     f     g     h
+  # Cases:
+  # b = small spatial, 1 ch
+  # c = small spatial, multi-ch
+  # d = large spatial, 1 ch
+  # e = large spatial, multi-ch
+  # f = full 1 channel masked
+  # g = full multi-channel masked
+  # h = all masked (unconditional)
+
+  mask_curriculum_warmup_steps: 0
+  mask_curriculum_full_steps: 40000
+  mask_curriculum_schedule: "linear"
+
+optimizer:
+  lr: 1e-4
+  lr_scheduler: "cosine"
+  lr_g: 2e-4
+  lr_d: 2e-4
+  warmup_steps: 1000
+  ema_decay: 0.999
+
+validation:
+  enabled: true
+  every_steps: 10000
+  val_samples: 4
+  batch_size: 4
+  ddim_steps: 50
+  ddim_eta: 1.0
+  t_start_generation: 1000
+  t_start_imputation: 1000
+  t_start_restoration: 50
+  k: 3
+  restoration_degradation_type: "poisson"
+  noise_std: 0.1
+  poisson_lam: 60.0
+  consistency: true
+  add_initial_noise: false
+  metrics_gt_reference: "clipped_norm_bounds"
+  metrics_data_range_mode: "norm_bounds"
+
+augmentation:
+  min_crop_intensity: 0.03
+  max_crop_attempts: 10
+  scale_range: [0.5, 1.5]
+
+normalization:
+  mode: "global_percentile"
+
+checkpoint:
+  pretrained: null
+
